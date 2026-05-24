@@ -1,0 +1,14 @@
+torch
+transformers
+peft
+sentence-transformers
+faiss-cpu
+nltk
+bert-score
+pandas
+numpy
+matplotlib
+openpyxl
+scikit-learn
+tqdm
+groq
