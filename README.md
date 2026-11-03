@@ -14,16 +14,27 @@ An end-to-end toolkit for **recipe generation from ingredients** and **intellige
 ```
 .
 ├── recipe_generation.ipynb   # Main notebook with all experiments
-├── Cooking_Dataset/          # Recipe dataset (train/dev/test splits)
+├── Cooking_Dataset/          # Recipe dataset (train/dev/test splits) -- not tracked
 │   ├── train.csv
 │   ├── dev.csv
 │   └── test.csv
-├── checkpoints/              # Training logs, metrics, and model checkpoints
-├── models/                   # Saved LoRA adapter weights (T5, GPT-2)
-├── outputs/                  # Generated predictions, metrics, and visualizations
+├── checkpoints/              # Training logs, metrics, checkpoints -- created at runtime
+├── models/                   # Saved LoRA adapter weights (T5, GPT-2) -- created at runtime
+├── outputs/                  # Predictions, metrics, figures -- created at runtime
 ├── requirements.txt
 └── LICENSE
 ```
+
+Only `recipe_generation.ipynb`, `requirements.txt` and `LICENSE` are tracked. `Cooking_Dataset/`,
+`checkpoints/`, `models/` and `outputs/` are listed in `.gitignore`: the last three are produced by
+running the notebook, and the dataset has to be supplied by the user before the first run.
+
+## Data
+
+The notebook expects `Cooking_Dataset/train.csv`, `Cooking_Dataset/dev.csv` and
+`Cooking_Dataset/test.csv` next to the notebook, each with an ingredient column and an instruction
+column. The CSVs are not redistributed here; the notebook raises an explicit error if the directory
+is missing.
 
 ## Installation
 
